@@ -1,0 +1,19 @@
+{
+  "name": "teachteam",
+  "private": true,
+  "description": "Scripts to install, build and run all four TeachTeam projects together",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "postinstall": "npm run install:all",
+    "install:all": "npm ci --prefix backend && npm ci --prefix frontend && npm ci --prefix admin-dashboard/admin-backend && npm ci --prefix admin-dashboard/admin-frontend",
+    "build": "npm run build --prefix backend && npm run build --prefix frontend && npm run build --prefix admin-dashboard/admin-backend && npm run build --prefix admin-dashboard/admin-frontend",
+    "db:up": "docker compose up -d --wait",
+    "db:down": "docker compose down",
+    "dev": "concurrently --kill-others-on-fail -n api,web,admin-api,admin-web -c blue,green,magenta,cyan \"npm run dev --prefix backend\" \"npm run dev --prefix frontend\" \"npm run dev --prefix admin-dashboard/admin-backend\" \"npm run dev --prefix admin-dashboard/admin-frontend\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.0"
+  }
+}
