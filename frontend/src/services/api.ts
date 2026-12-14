@@ -108,7 +108,7 @@ export interface ApplicationFormData {
   emergencyContact: string;
   emergencyPhone: string;
   preferredHours: string;
-  transport: 'own-car' | 'public-transport' | 'walking' | 'cycling' | 'other';
+  transport?: 'own-car' | 'public-transport' | 'walking' | 'cycling' | 'other';
   previousInstitutions: string;
   teachingAreas: string;
   motivation: string;

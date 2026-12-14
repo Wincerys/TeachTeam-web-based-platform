@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useNavigate } from 'react-router-dom'; // Changed from next/router
 import { useUser } from '../contexts/UserContext';
 import ProfileDropdown from './ProfileDropdown';

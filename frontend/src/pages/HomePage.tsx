@@ -1,7 +1,6 @@
-import React, { useEffect } from "react";
+import React from "react";
 import logoImage from '../assets/logo.png'; // Move logo to src/assets/
 import '../index.css' // This should come first
-import App from './App.tsx'
 import AuthWrapper from '../components/AuthWrapper';
 
 
