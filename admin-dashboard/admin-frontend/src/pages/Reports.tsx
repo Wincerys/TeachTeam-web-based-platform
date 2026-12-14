@@ -358,7 +358,7 @@ const Reports: React.FC = () => {
                 className="px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
               >
                 <option value="">All Courses</option>
-                {Array.from(new Set(chosenData?.chosenCandidatesReport?.map((c: any) => c.courseCode) || [])).map((code: string) => (
+                {Array.from(new Set<string>(chosenData?.chosenCandidatesReport?.map((c: any) => c.courseCode) || [])).map((code: string) => (
                   <option key={code} value={code}>{code}</option>
                 ))}
               </select>

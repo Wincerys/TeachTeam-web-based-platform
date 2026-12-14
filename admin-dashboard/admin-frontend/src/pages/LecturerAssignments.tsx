@@ -108,7 +108,6 @@ const LecturerAssignments: React.FC = () => {
   });
 
   const lecturers = usersData?.users?.filter((user: User) => user.role === 'lecturer') || [];
-  const currentYear = new Date().getFullYear();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -299,7 +298,7 @@ const LecturerAssignments: React.FC = () => {
       {/* Assignments grouped by semester/year */}
       <div className="space-y-6">
         {Object.keys(groupedAssignments).length > 0 ? (
-          Object.entries(groupedAssignments)
+          Object.entries(groupedAssignments as Record<string, Assignment[]>)
             .sort(([a], [b]) => b.localeCompare(a)) // Sort by year-semester desc
             .map(([period, assignments]: [string, Assignment[]]) => {
               const [year, semester] = period.split('-');

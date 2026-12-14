@@ -1,6 +1,6 @@
 // src/App.tsx
 import React, { useState, useEffect } from 'react';
-import { ApolloProvider, useQuery, useMutation } from '@apollo/client';
+import { ApolloProvider, useMutation } from '@apollo/client';
 import { gql } from '@apollo/client';
 import { 
   Users, 
