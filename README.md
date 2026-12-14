@@ -1,5 +1,7 @@
 # TeachTeam — Teaching Assistant Hiring Platform
 
+[![CI](https://github.com/Wincerys/TeachTeam-web-based-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/Wincerys/TeachTeam-web-based-platform/actions/workflows/ci.yml)
+
 > ⚠️ **ACADEMIC INTEGRITY NOTICE**  
 > This is a **university project** completed for **RMIT University - COSC2758: Full Stack Development**.  
 > **DO NOT COPY OR REUSE THIS CODE FOR ACADEMIC SUBMISSIONS.**  
@@ -89,7 +91,6 @@ The platform provides an intuitive interface for candidates to showcase their sk
   - Candidates selected for each course
   - Candidates chosen for 3+ courses
   - Candidates not selected for any course
-- Real-time notifications using GraphQL subscriptions
 
 ---
 
@@ -101,31 +102,27 @@ The platform provides an intuitive interface for candidates to showcase their sk
 - **Tailwind CSS** for styling
 - **Axios** for HTTP requests
 - **React Router** for navigation
-- Functional components with React Hooks
+- **React Hook Form** for form handling and validation
 
 ### Frontend (Admin Dashboard)
-- **React 18** with **TypeScript**
-- **Apollo Client** for GraphQL integration
+- **React 18** with **TypeScript** and **Vite**
+- **Apollo Client** for GraphQL queries and mutations
 - **Tailwind CSS** for styling
-- **GraphQL Subscriptions** for real-time updates
 
 ### Backend (REST API)
-- **Node.js** with **Express**
-- **TypeScript** for type safety
-- **TypeORM** for database operations
-- **MySQL** (Cloud-hosted) for data persistence
+- **Node.js** with **Express** and **TypeScript**
+- **MySQL** via **mysql2** with parameterised SQL queries
 - **JWT** for authentication
-- **bcrypt** for password hashing
+- **bcryptjs** for password hashing
+- **Helmet** and **CORS** middleware
 
 ### Backend (Admin GraphQL API)
-- **Node.js** with **Express**
-- **Apollo Server** for GraphQL
-- **TypeORM** for database operations
-- **MySQL** (Cloud-hosted) for data persistence
-- **GraphQL Subscriptions** for real-time features
+- **Node.js** with **Apollo Server 4** and **TypeScript**
+- **MySQL** via **mysql2**
+- **JWT**-protected admin queries and mutations
 
 ### Architecture
-- **MVC Design Pattern**
+- **MVC-style structure**: routes → controllers → database
 - Separate concerns: Frontend, REST API, GraphQL API, Database
 - RESTful API design principles
 - GraphQL for complex admin queries
@@ -141,105 +138,99 @@ The platform provides an intuitive interface for candidates to showcase their sk
 
 ## 🗄️ Database Schema
 
-The application uses a normalized MySQL database with the following main entities:
+The application uses a normalized MySQL database. The full schema is in
+[`database/01-schema.sql`](database/01-schema.sql):
 
-- **Users** - Stores candidate, lecturer, and admin accounts
-- **Courses** - Available courses for the semester
-- **Applications** - Candidate applications for roles
-- **Course_Assignments** - Lecturer-to-course assignments
-- **User_Experience** - Candidate skills and experience
-- **Selections** - Lecturer's candidate selections
+- **users**: candidate (tutor), lecturer and admin accounts, including whether the account is blocked
+- **courses**: available courses, and whether each is active
+- **applications**: a candidate's application for one course, with their availability, role, experience and status (`pending`, `approved` or `rejected`)
+- **course_assignments**: which lecturers teach which courses, per semester and year
 
 **Note:** Full Entity-Relationship Diagram (ERD) is included in the backend project folder.
 
 **Key Relationships:**
-- One User can have many Applications (one-to-many)
+- One User can have many Applications (one-to-many); a user can apply only once per course
 - One Course can have many Applications (one-to-many)
-- Many Lecturers can be assigned to many Courses (many-to-many)
-- One User can have many User_Experience entries (one-to-many)
+- Many Lecturers can be assigned to many Courses (many-to-many, through course_assignments)
 
 ---
 
 ## 🚀 Installation & Setup
 
 ### Prerequisites
-- Node.js 16+ and npm
-- MySQL database access
-- Git
+- Node.js 20+ and npm
+- Docker, for the local MySQL database (or your own MySQL 8 server)
 
-### Environment Setup
-
-Each project requires environment variables. Create `.env` files:
-
-**Backend (.env)**
-```env
-DB_HOST=your_database_host
-DB_PORT=3306
-DB_USER=your_database_user
-DB_PASSWORD=your_database_password
-DB_NAME=your_database_name
-VITE_API_URL=http://localhost:5000/api
-PORT=5000
-```
-
-**Admin Backend (.env)**
-```env
-DB_HOST=your_database_host
-DB_PORT=3306
-DB_USER=your_database_user
-DB_PASSWORD=your_database_password
-DB_NAME=your_database_name
-JWT_SECRET=your_jwt_secret_key
-PORT=4000
-```
-
-### Installation Steps
+### Quick Start
 
 ```bash
-# Clone the repository
-git clone [repository-url]
-cd teachteam
+git clone https://github.com/Wincerys/TeachTeam-web-based-platform.git
+cd TeachTeam-web-based-platform
 
-# Install dependencies for all projects
-cd frontend && npm install
-cd ../backend && npm install
-cd ../admin_frontend && npm install
-cd ../admin_backend && npm install
+# 1. Install all four projects
+npm install
 
-# Set up environment variables
-# Create .env files as described above
+# 2. Create .env files from the examples (defaults match the Docker database)
+cp backend/.env.example backend/.env
+cp admin-dashboard/admin-backend/.env.example admin-dashboard/admin-backend/.env
 
-# Initialize database (ensure MySQL is running)
-cd backend
-npm run typeorm migration:run
+# 3. Start MySQL, with the schema and example courses loaded
+npm run db:up
 
-# Run all projects
-cd frontend && npm run dev        # Main app on port 3000
-cd backend && npm run dev         # API on port 5000
-cd admin_frontend && npm run dev  # Admin on port 5173
-cd admin_backend && npm run dev   # GraphQL on port 4000
+# 4. Run everything (API, frontend, admin API, admin frontend)
+npm run dev
 ```
+
+On Windows, use `copy` instead of `cp`.
 
 ### Access Points
 
-- **Main Application**: http://localhost:3000
-- **Admin Dashboard**: http://localhost:4000
+| Service | URL |
+|---------|-----|
+| Main application | http://localhost:3000 |
+| REST API | http://localhost:5000/api (health check at `/health`) |
+| Admin dashboard | http://localhost:5173 |
+| Admin GraphQL API | http://localhost:4000/graphql |
+
+Create tutor and lecturer accounts on the main application's sign-up page.
+The admin dashboard signs in as `admin` / `admin`, an account fixed by the
+assignment's requirements.
+
+### Using Your Own MySQL Server
+
+Create a database, run `database/01-schema.sql` and then `database/02-seed.sql` in it,
+and put its connection details in both `.env` files.
+
+### Project Layout
+
+```
+├── frontend/                  # Main React app (candidates and lecturers)
+├── backend/                   # REST API (Express)
+├── admin-dashboard/
+│   ├── admin-frontend/        # Admin React app (Apollo Client)
+│   └── admin-backend/         # Admin GraphQL API (Apollo Server)
+├── database/                  # Schema and seed data
+├── scripts/smoke-test.sh      # End-to-end API checks
+├── docker-compose.yml         # Local MySQL
+└── package.json               # install / build / dev scripts for all projects
+```
 
 ---
 
 ## 🧪 Testing
 
 ```bash
-# Build TypeScript (must compile without errors)
-npm run build
-
-# Run backend tests
-cd backend
-npm test
-
-# Validate TypeORM entities
-npm run typeorm schema:log
+npm run build                  # builds all four projects, type-checking each
 ```
+
+`scripts/smoke-test.sh` runs end-to-end checks against both running APIs:
+- sign-up and sign-in, including bad passwords and duplicate accounts
+- applying for a course, including the one-application-per-course rule
+- as admin: listing users and courses, creating a course, assigning a lecturer, and the reports
+- blocking a tutor, who can then no longer sign in
+
+On every push, GitHub Actions starts MySQL, loads the schema, builds all four
+projects, starts both APIs and runs the smoke test.
 
 ---
 
@@ -263,23 +254,21 @@ npm run typeorm schema:log
 ### Frontend Architecture
 - Separation of presentation and business logic
 - Reusable component library
-- Custom React hooks for data fetching
+- React context (`useUser`) for the signed-in user
 - Type-safe API calls with TypeScript interfaces
-- Optimistic UI updates for better UX
 
 ### Backend Architecture
-- Clean separation of concerns (Controller → Service → Repository)
+- Clean separation of concerns (Routes → Controllers → Database)
 - Input validation at multiple layers
 - Secure password hashing with bcrypt
 - JWT-based stateless authentication
 - Error handling middleware
-- Database query optimization with proper indexes
+- Parameterised SQL queries, which prevent SQL injection
 
 ### GraphQL Implementation
 - Type-safe schema definition
 - Efficient query resolution
-- Real-time subscriptions for admin notifications
-- N+1 query prevention with DataLoader (if implemented)
+- Admin-only access enforced in every resolver
 
 ---
 
@@ -293,7 +282,7 @@ Through this project, I developed expertise in:
 ✅ **API Development**: RESTful and GraphQL API implementation  
 ✅ **Authentication**: Secure user authentication with JWT  
 ✅ **React Best Practices**: Functional components, hooks, and state management  
-✅ **GraphQL**: Schema design, queries, mutations, and subscriptions  
+✅ **GraphQL**: Schema design, queries, and mutations  
 ✅ **DevOps**: Multi-project architecture and environment management  
 ✅ **Code Quality**: Input validation, error handling, and type safety
 
@@ -309,8 +298,7 @@ Through this project, I developed expertise in:
 
 ### Why GraphQL for Admin?
 - **Efficient Queries**: Fetch exactly the data needed for reports
-- **Real-time Updates**: Subscriptions for instant notifications
-- **Type Safety**: Auto-generated TypeScript types
+- **Type Safety**: A typed schema shared by the API and the dashboard
 - **Flexibility**: Complex filtering and aggregations in single query
 
 ### Database Normalization
@@ -351,7 +339,7 @@ Academic use constitutes plagiarism and academic dishonesty.
 
 ## 🙏 Acknowledgments
 
-- **Technologies**: React, TypeScript, Node.js, Express, TypeORM, GraphQL, Apollo, MySQL
+- **Technologies**: React, TypeScript, Node.js, Express, GraphQL, Apollo, MySQL
 - **Styling**: Tailwind CSS
 - **Build Tools**: Vite
 - **Documentation**: RMIT University course materials
