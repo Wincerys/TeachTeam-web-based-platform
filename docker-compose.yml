@@ -1,0 +1,24 @@
+# Local MySQL for development: `docker compose up -d`
+# Creates the teachteam database and loads database/*.sql on first start.
+# To start again from an empty database: `docker compose down -v`
+services:
+  mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: teachteam
+      MYSQL_USER: teachteam
+      MYSQL_PASSWORD: teachteam
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./database:/docker-entrypoint-initdb.d:ro
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-proot"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  mysql-data:
