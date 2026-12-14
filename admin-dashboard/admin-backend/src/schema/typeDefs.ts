@@ -58,7 +58,7 @@ export const typeDefs = `#graphql
     emergencyContact: String!
     emergencyPhone: String!
     preferredHours: String!
-    transport: String!
+    transport: String
     previousInstitutions: String!
     teachingAreas: String!
     motivation: String!
