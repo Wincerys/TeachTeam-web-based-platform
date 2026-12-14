@@ -27,8 +27,8 @@ const requireAuth = (user?: Context['user']): void => {
   }
 };
 
-// Helper function to convert database user to response format
-const formatUser = (user: User): UserResponse => ({
+// Helper function to convert database user to response format (the password is never needed)
+const formatUser = (user: Omit<User, 'password'>): UserResponse => ({
   id: user.id.toString(),
   firstName: user.first_name,
   lastName: user.last_name,
@@ -40,7 +40,7 @@ const formatUser = (user: User): UserResponse => ({
 });
 
 // Helper function to convert database course to response format
-const formatCourse = (course: Course, lecturer?: User): CourseResponse => ({
+const formatCourse = (course: Course, lecturer?: Omit<User, 'password'>): CourseResponse => ({
   id: course.id.toString(),
   code: course.code,
   name: course.name,
