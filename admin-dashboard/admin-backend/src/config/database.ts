@@ -5,17 +5,24 @@ import dotenv from 'dotenv';
 dotenv.config();
 
 const dbConfig = {
-  host: process.env.DB_HOST || 'REDACTED',
+  host: process.env.DB_HOST,
   port: parseInt(process.env.DB_PORT || '3306'),
-  user: process.env.DB_USER || 'REDACTED',
-  password: process.env.DB_PASSWORD || 'REDACTED',
-  database: process.env.DB_NAME || 'REDACTED',
+  user: process.env.DB_USER,
+  password: process.env.DB_PASSWORD,
+  database: process.env.DB_NAME,
   waitForConnections: true,
   connectionLimit: 10,
   queueLimit: 0,
   timezone: '+00:00',
   charset: 'utf8mb4'
 };
+
+// Connection details must come from the environment (see .env.example)
+const missing = ['DB_HOST', 'DB_USER', 'DB_PASSWORD', 'DB_NAME'].filter((name) => !process.env[name]);
+if (missing.length > 0) {
+  console.error(`❌ Missing required database environment variables: ${missing.join(', ')}`);
+  process.exit(1);
+}
 
 export const db = mysql.createPool(dbConfig);
 
