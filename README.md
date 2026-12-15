@@ -26,31 +26,30 @@
 As a full-stack developer on this project, I contributed to both frontend and backend development:
 
 ### Backend Development
-- Designed and implemented RESTful API endpoints for user authentication, applications, and course management
-- Created TypeORM entities and repository patterns for database operations
-- Implemented JWT-based authentication and authorization middleware
-- Developed comprehensive input validation on both client and server side
-- Built GraphQL API for admin dashboard with queries and mutations
-- Wrote database migration scripts and seed data
+- Designed and implemented the REST API (Express) for sign-up, sign-in, applications and courses
+- Wrote the data access layer with parameterised SQL queries (mysql2)
+- Implemented JWT authentication middleware and bcrypt password hashing
+- Validated input on both the client and the server
+- Built the admin GraphQL API (Apollo Server) with queries and mutations for users, courses, lecturer assignments and reports
+- Wrote the database setup script and seed data
 
 ### Frontend Development
-- Built responsive React TypeScript components using functional components and hooks
-- Implemented user authentication flows (sign-up, sign-in, logout)
-- Created candidate application forms with real-time validation
-- Developed lecturer dashboard for viewing and filtering applicants
-- Built interactive data visualization components for applicant statistics
-- Designed and implemented admin dashboard interface
+- Built responsive React + TypeScript pages using functional components and hooks
+- Implemented sign-up, sign-in and sign-out, with routes restricted by role
+- Created the tutor and lab-assistant application form with validation (React Hook Form)
+- Built the lecturer page for browsing applicants, searching by name, filtering by course and seeing counts by status
+- Built the admin dashboard for blocking users, managing courses, assigning lecturers and viewing reports
 
 ### Database Design
-- Created Entity-Relationship Diagram (ERD) for normalized database schema
-- Designed tables for Users, Applications, Courses, Assignments, and User Experience
-- Implemented proper relationships, constraints, and indexes
-- Ensured database normalization to avoid data redundancy
+- Created the Entity-Relationship Diagram (ERD) for the normalised schema
+- Designed the users, courses, applications and course-assignment tables
+- Added foreign keys, unique constraints and indexes
+- Normalised the schema to avoid redundant data
 
 ### DevOps & Architecture
-- Set up multi-project architecture (frontend, backend, admin frontend, admin GraphQL backend)
-- Configured build processes and environment variable management
-- Implemented proper project structure following MVC pattern
+- Set up the multi-project architecture (frontend, REST backend, admin frontend, admin GraphQL backend)
+- Configured the build processes and environment variables
+- Structured the backends as routes → controllers → database
 - Managed version control with Git and GitHub
 
 ---
