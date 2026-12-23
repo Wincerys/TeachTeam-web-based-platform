@@ -70,9 +70,9 @@ check "profile with token" test "$(body_of "$r" | jq -r '.. | .username? // empt
 r=$(call GET "$API_URL/api/auth/me")
 check "profile without token is refused" test "$(status_of "$r")" -ge 400
 
-application='{"availability":"part-time","courseCode":"COSC1111","role":"tutor","experience":2,
+application='{"availability":"part-time","courseCode":"CS101","role":"tutor","experience":2,
   "phoneNumber":"0400000000","emergencyContact":"Sam","emergencyPhone":"0400000001","preferredHours":"10",
-  "previousInstitutions":"RMIT","teachingAreas":"Python","motivation":"I enjoy teaching","references":"Dr Smith"}'
+  "previousInstitutions":"City College","teachingAreas":"Python","motivation":"I enjoy teaching","references":"Dr Smith"}'
 r=$(call POST "$API_URL/api/applications/submit" "$application" "$token")
 check "submit an application" test "$(status_of "$r")" = 201
 

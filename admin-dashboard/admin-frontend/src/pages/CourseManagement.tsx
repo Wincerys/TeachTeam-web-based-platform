@@ -178,7 +178,7 @@ const CourseManagement: React.FC = () => {
                   value={formData.code}
                   onChange={(e) => setFormData({ ...formData, code: e.target.value })}
                   className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500"
-                  placeholder="e.g., COSC1234"
+                  placeholder="e.g., CS101"
                   required
                 />
               </div>

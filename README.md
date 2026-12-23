@@ -2,22 +2,7 @@
 
 [![CI](https://github.com/Wincerys/TeachTeam-web-based-platform/actions/workflows/ci.yml/badge.svg)](https://github.com/Wincerys/TeachTeam-web-based-platform/actions/workflows/ci.yml)
 
-> ⚠️ **ACADEMIC INTEGRITY NOTICE**  
-> This is a **university project** completed for **RMIT University - COSC2758: Full Stack Development**.  
-> **DO NOT COPY OR REUSE THIS CODE FOR ACADEMIC SUBMISSIONS.**  
-> This repository is public for **employment portfolio purposes only**.  
-> Any academic use constitutes plagiarism and will be detected.
-
----
-
-## 🎓 Project Information
-
-**Course:** COSC2758 - Full Stack Development  
-**Institution:** RMIT University  
-**Semester:** Semester 1, 2025  
-**Project Type:** Pair Assignment  
-**Grade Received:** Distinction (DI)  
-**Status:** ✅ Completed and Graded
+> Built as a university pair project and shared as a portfolio piece. See [LICENSE](LICENSE).
 
 ---
 
@@ -56,7 +41,7 @@ As a full-stack developer on this project, I contributed to both frontend and ba
 
 ## 📋 Project Overview
 
-TeachTeam is a comprehensive web-based platform designed to streamline the hiring process for teaching assistants (tutors and lab assistants) at RMIT University. The system supports three user roles:
+TeachTeam is a comprehensive web-based platform designed to streamline the hiring process for teaching assistants (tutors and lab assistants) at a university. The system supports three user roles:
 
 - **Candidates**: Apply for tutor and/or lab assistant positions across multiple courses
 - **Lecturers**: Review applications, filter candidates, and select teaching assistants for their courses
@@ -312,7 +297,7 @@ Through this project, I developed expertise in:
 
 **For Employers/Recruiters:**
 
-This project demonstrates my proficiency in modern full-stack development using industry-standard technologies. I successfully implemented a complex multi-user system with separate REST and GraphQL APIs, normalized database design, and responsive React frontends. The project received a Distinction grade.
+This project demonstrates my proficiency in modern full-stack development using industry-standard technologies. I successfully implemented a complex multi-user system with separate REST and GraphQL APIs, normalized database design, and responsive React frontends.
 
 **Jatanjeet Singh**  
 📧 Email: jsgk1056@gmail.com  
@@ -323,16 +308,8 @@ This project demonstrates my proficiency in modern full-stack development using 
 
 ## 📄 License
 
-```
-Copyright (c) 2025 Jatanjeet Singh
-All Rights Reserved
-
-ACADEMIC PROJECT - NOT FOR REUSE
-
-This code is provided for portfolio demonstration purposes only.
-NOT licensed for use, modification, or distribution.
-Academic use constitutes plagiarism and academic dishonesty.
-```
+Copyright (c) 2025 Jatanjeet Singh and project partner. All rights reserved.
+Shared as a portfolio piece; see [LICENSE](LICENSE).
 
 ---
 
@@ -341,14 +318,14 @@ Academic use constitutes plagiarism and academic dishonesty.
 - **Technologies**: React, TypeScript, Node.js, Express, GraphQL, Apollo, MySQL
 - **Styling**: Tailwind CSS
 - **Build Tools**: Vite
-- **Documentation**: RMIT University course materials
+- **Documentation**: University course materials
 - **Icons & Assets**: Sourced from royalty-free resources
 
 ---
 
-**Project Status:** ✅ Completed | 🎓 Graded (DI) | 🔒 Academic Portfolio Only
+**Project Status:** ✅ Completed
 
 ---
 
 
-*This project was developed as part of RMIT University's Full Stack Development course, demonstrating proficiency in modern web application development using TypeScript, React, Node.js, and both REST and GraphQL APIs.*
+*This project was developed as part of a university full-stack development course, demonstrating proficiency in modern web application development using TypeScript, React, Node.js, and both REST and GraphQL APIs.*
